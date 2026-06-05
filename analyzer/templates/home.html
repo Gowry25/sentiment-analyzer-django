@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analyzer</title>
+</head>
+<body>
+
+    <h1>Sentiment Analyzer</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="text" rows="5" cols="50"
+        placeholder="Enter text here"></textarea>
+
+        <br><br>
+
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if sentiment %}
+        <h2>Result: {{ sentiment }}</h2>
+    {% endif %}
+
+</body>
+</html>
